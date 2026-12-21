@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Solids: Square Pyramid</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+body{background:#000;padding:8px;font-family:Inter,sans-serif;color:#f4f4f2;text-align:center}
+.w{container-type:inline-size;max-width:1200px;margin:0 auto 12px;break-after:page}
+.s{position:relative;aspect-ratio:16/9;overflow:hidden;text-align:left;padding:3.5cqw 6cqw;border:1px solid #2a2a2a;background:#000 radial-gradient(#242424 .11cqw,transparent .13cqw) 0 0/2.5cqw 2.5cqw;line-height:1.55}
+.h{font-size:1.5cqw;color:#999;display:flex;gap:1.2cqw;align-items:center}
+.h:before{content:"";width:3.4cqw;height:.22cqw;background:#F7D774}
+.h span{letter-spacing:.25em;text-transform:uppercase}
+.c{display:inline-block;font-size:1.5cqw;font-weight:700;color:#000;padding:.1cqw 1.4cqw;border-radius:9cqw;margin:1.4cqw 0 .8cqw}
+.m{font-size:2.15cqw;font-weight:600}
+.e{font-size:1.75cqw;color:#bbb}
+b{color:#F7D774}i{color:#F7D774;font-style:normal;font-weight:700}u{color:#F7D774;text-decoration:none;font-weight:700}
+.r{display:flex;gap:2cqw;align-items:center;margin-top:1.6cqw;height:31cqw}
+.x{flex:1;border:.14cqw solid #F7D774;border-radius:1.4cqw;background:#080808;padding:1.6cqw 2.4cqw;font-size:2.2cqw}
+.x p{display:flex;gap:1cqw;padding:.3cqw 0}
+.x p:before{content:"";flex:none;width:.6cqw;height:.6cqw;border-radius:50%;background:#F7D774;margin-top:1.4cqw}
+.r svg{width:33cqw;height:100%}
+svg text{font-family:Inter,sans-serif;font-weight:700}
+.n{position:absolute;right:3cqw;bottom:1.5cqw;font-size:1.2cqw;color:#777}
+button{font:600 16px Inter,sans-serif;background:#F7D774;border:0;border-radius:99px;padding:8px 20px;margin:4px 0 12px}
+@page{size:320mm 180mm;margin:0}
+@media print{body{padding:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}button{display:none}.w{width:320mm;max-width:none;margin:0}.s{border:0}}
+</style></head><body>
+<button id="pdf" onclick="savePDF()">Save as PDF</button><div id="d"></div>
+<script>
+const Y='#F7D774',P=Y,G=Y,B=Y,W='#f4f4f2';
+const V=(c,v='0 0 500 480')=>`<svg viewBox="${v}">${c}</svg>`;
+const T=(x,y,s,c=W,z=30)=>`<text x="${x}" y="${y}" fill="${c}" font-size="${z}" text-anchor="middle">${s}</text>`;
+const F=(p,f,o=1)=>`<polygon points="${p}" fill="${f}" fill-opacity="${o}" stroke="${W}" stroke-width="3" stroke-linejoin="round"/>`;
+const L=(d,c=W,dash=0)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="4" ${dash?'stroke-dasharray="9 9"':''}/>`;
+const net=(a='a',l='l',e='')=>V(F('170,160 250,20 330,160',G,.8)+F('330,160 470,240 330,320',G,.8)+F('330,320 250,460 170,320',G,.8)+F('170,320 30,240 170,160',G,.8)+F('170,160 330,160 330,320 170,320',Y,.3)+L('M250 160V20',P,1)+T(272,115,l,'#000')+T(250,200,a,W)+T(420,180,e,Y));
+const pyr=(o={})=>V(F('40,420 340,420 260,50',B,.45)+F('340,420 480,300 260,50',B,.25)+L('M40 420L180 300L480 300M180 300L260 50',W,1)+(o.h?L('M260 50V360',Y,1)+L('M260 360H410',G)+L('M260 50L410 360',P)+L('M260 338H282V360')+T(235,230,'h',Y)+T(365,210,'l',P)+T(330,395,'a/2',G):'')+T(190,465,o.a||'a',G)+T(115,220,o.e||'e',B)+T(260,30,o.t||'Apex',Y,26));
+const tri=(e,l,h)=>V(F('20,420 250,40 480,420',B,.15)+F('250,40 480,420 250,420',Y,.25)+L('M250 40V420',P)+L('M250 394H276V420')+T(100,230,e,B)+T(400,230,e,B)+T(215,270,l,P)+T(365,460,h,G));
+const prism=V(F('40,130 120,170 120,400 40,360',Y,.8)+F('120,170 170,100 170,330 120,400',Y,.4)+F('40,130 170,100 120,170',P)+F('250,140 370,175 370,400 250,365',G,.8)+F('370,175 450,140 450,365 370,400',G,.4)+F('250,140 330,105 450,140 370,175',P));
+const S=[];
+// label,, capsule, colour, ml, en, points, figure
+const a=(...x)=>S.push(x);
+a('Solids','CHAPTER 12',Y,'We study four solids. Lecture 1 is the square pyramid.',['<b>Square pyramid</b>','Cone','Sphere','Hemisphere'],pyr());
+a('Recall','RECALL',B,'A prism has two equal ends and rectangle sides.',['A flat <b>net</b> folds into a solid','Triangle ends: triangular prism','Four-sided ends: quadrilateral prism'],prism);
+a('Net','BASE AREA',G,'One square and four equal isosceles triangles.',['Base area','<b>Base area = a × a = a²</b>'],net());
+a('Lateral surface area','FORMULA',Y,'Lateral surface area is the area of the four triangles.',['LSA = 4 × area of one triangle','= 4 × ½ × a × l','<b>LSA = 2al</b>','Total: <u>TSA = a² + 2al</u>'],net());
+a('Slant height','IDEA',P,'Slant height runs from the apex to the middle of a base edge.',['Fold the four triangles up','Their tips meet at the <b>apex</b>','The triangle’s height becomes <i>l</i>'],pyr({h:1}));
+a('Parts','4 LETTERS',B,'Learn these four letters.',['<u>a</u> = base edge','<b>e</b> = lateral edge','<i>l</i> = slant height','<b>h</b> = height (base to apex)'],pyr({h:1}));
+a('Code 1','ELA',Y,'Look at one side face. It has a right triangle.',['<b>e² = l² + (a/2)²</b>','Know e and a? Find l','Know l and a? Find e'],tri('e','l','a/2'));
+a('Code 2','LAH',P,'Look at the right triangle inside the pyramid.',['<i>l² = h² + (a/2)²</i>','Know h and a? Find l','Know l and a? Find h'],pyr({h:1}));
+a('Memory trick','REMEMBER',G,'The first letter is always the longest side.',['<b>ELA: e² = l² + (a/2)²</b>','Edge given? Use ELA','<i>LAH: l² = h² + (a/2)²</i>','Height given? Use LAH'],tri('e','l','a/2'));
+a('Example 1','a = 10, e = 13',B,'Base edge 10 cm, lateral edge 13 cm. Find the areas.',['Base = 10² = 100 cm²','ELA: 13² = l² + 5²','l² = 169 − 25 = 144, so <i>l = 12 cm</i>','<b>LSA = 2 × 10 × 12 = 240 cm²</b>','Extra: TSA = 340 cm²'],net('10','l','13'));
+a('Example 2','a = 2, e = 3',B,'Base edge 2 m, lateral edge 3 m. Find the surface area.',['Base = 2² = 4 m²','ELA: 3² = l² + 1², so l² = 8','<i>l = 2√2 m</i>','LSA = 2 × 2 × 2√2 = 8√2 m²','<b>TSA = (4 + 8√2) m²</b>'],pyr({a:'2 m',e:'3 m'}));
+a('Question 1','PAPER NEEDED',P,'Square side 5 cm, triangle height 8 cm. How much paper?',['a = 5 cm, l = 8 cm','Paper = TSA = a² + 2al','= 25 + 80','<b>= 105 cm²</b>'],net('5','8'));
+a('Question 2','STEP 1: ONE TOY',Y,'Base edge 16 cm, slant height 10 cm. 500 toys, ₹80 per m².',['Base = 16² = 256 cm²','LSA = 2 × 16 × 10 = 320 cm²','<b>TSA = 576 cm²</b>'],net('16','10'));
+a('Question 2','STEP 2: COST',Y,'Change cm² to m² before using the price.',['500 toys = 576 × 500 = 288000 cm²','1 m² = 10000 cm²','Area = <u>28.8 m²</u>','Cost = 28.8 × 80 = <b>₹2304</b>'],pyr({a:'16 cm',e:' '}));
+a('Homework 3','TRY FIRST',P,'Side faces are equilateral. Base edge is 30 cm. Find the surface area.',['Equilateral means e = a = 30','Use ELA to find l','Then TSA = a² + 2al'],tri('30','l','15'));
+a('Answer 3','SOLUTION',G,'For equilateral faces, l = (a/2)√3 and h = (a/2)√2.',['l² = 30² − 15² = 675','<i>l = 15√3 cm</i>','Base = 900 cm², LSA = 900√3 cm²','<b>TSA = 900(1 + √3) ≈ 2459 cm²</b>'],tri('30','15√3','15'));
+a('Revision','ONE PAGE',Y,'Check these five formulas before the exam.',['Base area = a²','LSA = 2al','<b>TSA = a² + 2al</b>','ELA: e² = l² + (a/2)²','LAH: l² = h² + (a/2)²'],pyr({h:1}));
+document.getElementById('d').innerHTML=S.map(([h,c,k,en,p,f],i)=>`<div class="w"><section class="s"><div class="h"><span>${h}</span></div><div class="c" style="background:${k}">${c}</div><p class="m">${en}</p><div class="r"><div class="x" style="border-color:${k}">${p.map(t=>`<p><span>${t}</span></p>`).join('')}</div>${f}</div><div class="n">${i+1} / ${S.length}</div></section></div>`).join('');
+// Builds a 16:9 PDF directly (no print window)
+async function fontCSS(){
+  try{
+    let css=await (await fetch(document.querySelector('link[href*="fonts.googleapis"]').href)).text();
+    for(const u of new Set([...css.matchAll(/url\((https:[^)]+)\)/g)].map(m=>m[1]))){
+      const blob=await (await fetch(u)).blob();
+      const data=await new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result);f.readAsDataURL(blob)});
+      css=css.split(u).join(data);
+    }
+    return css;
+  }catch(e){return ''}
+}
+async function slideJPEG(el,css){
+  const c=el.cloneNode(true);
+  c.style.cssText='width:1600px;max-width:none;margin:0';
+  c.querySelector('.s').style.border='0';
+  const box=document.createElement('div');
+  box.style.cssText='font-family:Inter,sans-serif;color:#f4f4f2;text-align:center';
+  const st=document.createElement('style');st.textContent=css;
+  box.append(st,c);
+  const svg='<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1600 900"><foreignObject width="1600" height="900">'+new XMLSerializer().serializeToString(box)+'</foreignObject></svg>';
+  const img=new Image();
+  img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
+  await img.decode();
+  await new Promise(r=>setTimeout(r,60));
+  const cv=document.createElement('canvas');cv.width=1920;cv.height=1080;
+  const g=cv.getContext('2d');g.fillStyle='#000';g.fillRect(0,0,1920,1080);g.drawImage(img,0,0);
+  return atob(cv.toDataURL('image/jpeg',.92).split(',')[1]);
+}
+function makePDF(pages){
+  const o=[],n=pages.length;
+  o.push('<</Type/Catalog/Pages 2 0 R>>');
+  o.push('<</Type/Pages/Count '+n+'/Kids['+pages.map((_,i)=>(3+i*3)+' 0 R').join(' ')+']>>');
+  pages.forEach((j,i)=>{
+    const id=3+i*3,draw='q 960 0 0 540 0 0 cm /I Do Q';
+    o.push('<</Type/Page/Parent 2 0 R/MediaBox[0 0 960 540]/Resources<</XObject<</I '+(id+2)+' 0 R>>>>/Contents '+(id+1)+' 0 R>>');
+    o.push('<</Length '+draw.length+'>>stream\n'+draw+'\nendstream');
+    o.push('<</Type/XObject/Subtype/Image/Width 1920/Height 1080/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length '+j.length+'>>stream\n'+j+'\nendstream');
+  });
+  let p='%PDF-1.4\n';const at=[];
+  o.forEach((b,i)=>{at.push(p.length);p+=(i+1)+' 0 obj\n'+b+'\nendobj\n'});
+  const x=p.length;
+  p+='xref\n0 '+(o.length+1)+'\n0000000000 65535 f \n'+at.map(a=>String(a).padStart(10,'0')+' 00000 n \n').join('')+'trailer\n<</Size '+(o.length+1)+'/Root 1 0 R>>\nstartxref\n'+x+'\n%%EOF';
+  return new Blob([Uint8Array.from(p,ch=>ch.charCodeAt(0))],{type:'application/pdf'});
+}
+async function savePDF(){
+  const btn=document.getElementById('pdf');btn.disabled=true;
+  try{
+    const css=(await fontCSS())+document.querySelector('style').textContent;
+    const els=[...document.querySelectorAll('.w')],pages=[];
+    for(const el of els){btn.textContent='Making page '+(pages.length+1)+' of '+els.length;pages.push(await slideJPEG(el,css))}
+    const a=document.createElement('a');
+    a.href=URL.createObjectURL(makePDF(pages));a.download='Solids_Square_Pyramid.pdf';
+    document.body.append(a);a.click();a.remove();
+    btn.textContent='Save as PDF';
+  }catch(e){btn.textContent='PDF failed. Open in Chrome and tap again'}
+  btn.disabled=false;
+}
+</script></body></html>
